@@ -111,8 +111,8 @@ footer span{margin-right:auto}
 
 /* legal pages */
 main.legal{padding-block:56px 88px}
-main.legal h1{font-size:clamp(32px,4.5vw,46px)}
-main.legal h2{font-size:23px;margin:36px 0 8px}
+main.legal h1{font-size:clamp(24px,8vw,46px);overflow-wrap:break-word}
+main.legal h2{overflow-wrap:break-word;font-size:23px;margin:36px 0 8px}
 main.legal p+p{margin-top:12px}
 .blank{background:var(--fill);padding:2px 8px;border-radius:4px}
 
