@@ -13,7 +13,12 @@
   <nav aria-label="Main">
     <a class="brand" href="index.html"><img src="logo_white.svg" alt="" width="437" height="320">CLOUD CONSULTANCIES</a>
     <a href="#engineering">Engineering</a>
-    <a href="#demoota">demoOTA</a>
+    <details class="menu">
+      <summary>Projects</summary>
+      <ul>
+        <li><a href="#demoota">demoOTA<small>Safe over-the-air updates for devices</small></a></li>
+      </ul>
+    </details>
     <a href="#experience">Experience</a>
     <a href="#contact">Contact</a>
   </nav>
@@ -94,5 +99,20 @@
 </section>
 </main>
 <footer><span>© 2026 Goran Pavlović, Munich</span><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></footer>
+<script>
+// Close the Projects menu after a choice, a click elsewhere or Escape.
+{
+  const menu = document.querySelector(".menu");
+  document.addEventListener("click", e => {
+    if (!menu.contains(e.target) || e.target.closest(".menu a")) menu.open = false;
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && menu.open) {
+      menu.open = false;
+      menu.querySelector("summary").focus();
+    }
+  });
+}
+</script>
 </body>
 </html>

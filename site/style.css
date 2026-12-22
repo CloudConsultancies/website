@@ -32,7 +32,16 @@ nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 28px;padding-block:20
 .brand{display:flex;align-items:center;gap:12px;margin-right:auto;font-size:18px;letter-spacing:0;text-decoration:none;min-height:44px}
 .brand img{width:46px;height:auto}
 nav a:not(.brand){text-decoration:none;font-weight:500;font-size:16px;padding-block:10px}
-nav a:not(.brand):hover{text-decoration:underline}
+nav a:not(.brand):hover,.menu summary:hover{text-decoration:underline}
+.menu{position:relative}
+.menu summary{display:flex;align-items:center;gap:8px;padding-block:10px;font-weight:500;font-size:16px;cursor:pointer;list-style:none}
+.menu summary::-webkit-details-marker{display:none}
+.menu summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.menu[open] summary::after{transform:translateY(2px) rotate(225deg)}
+.menu ul{position:absolute;z-index:2;top:100%;left:-16px;width:300px;max-width:calc(100vw - 32px);margin:0;padding:8px;list-style:none;background:var(--bg);border-radius:8px;box-shadow:0 10px 30px rgb(10 30 55/.3)}
+nav .menu a{display:block;padding:10px 12px;border-radius:6px;color:var(--ink);font-weight:600}
+nav .menu a:hover{background:var(--soft);text-decoration:none}
+.menu small{display:block;font-size:14px;font-weight:400;color:var(--muted)}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;align-items:end}
 .hero>div{align-self:center;padding-block:32px 72px}
 h1{font-size:clamp(40px,5.4vw,68px);line-height:1.03}
@@ -90,11 +99,12 @@ main.legal p+p{margin-top:12px}
 .blank{background:var(--fill);padding:2px 8px;border-radius:4px}
 
 @media(max-width:860px){
+  .brand{width:100%}
   .hero,.contact,.jobs li{grid-template-columns:minmax(0,1fr)}
   .hero>div{padding-block:24px 8px}
   .hero svg{max-width:560px;margin-inline:auto}
   .layers li,.runs li,.facts{grid-template-columns:minmax(0,1fr)}
   .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
-@media(max-width:480px){nav{gap:0 16px}nav a:not(.brand){font-size:15px}.brand{width:100%}.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){nav{gap:0 14px}nav a:not(.brand),.menu summary{font-size:15px}.menu ul{left:-90px}.brand{width:100%}.steps{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
