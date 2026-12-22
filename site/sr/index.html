@@ -27,11 +27,14 @@
       </details>
       <a href="#experience">Iskustvo</a>
       <a href="#contact">Kontakt</a>
-    </div>
-    <div class="lang" role="group" aria-label="Jezik">
-      <a href="../index.html" lang="en" hreflang="en" title="English"><img src="../flags/us.svg" alt="English" width="24" height="18"></a>
-      <a href="../de/index.html" lang="de" hreflang="de" title="Deutsch"><img src="../flags/de.svg" alt="Deutsch" width="24" height="18"></a>
-      <a href="../sr/index.html" lang="sr-Latn" hreflang="sr-Latn" title="Srpski" aria-current="page"><img src="../flags/rs.png" alt="Srpski" width="24" height="18"></a>
+      <details class="menu lang">
+        <summary>Jezik</summary>
+        <ul>
+          <li><a href="../index.html" lang="en" hreflang="en"><img src="../flags/us.svg" alt="" width="24" height="18">English</a></li>
+          <li><a href="../de/index.html" lang="de" hreflang="de"><img src="../flags/de.svg" alt="" width="24" height="18">Deutsch</a></li>
+          <li><a href="../sr/index.html" lang="sr-Latn" hreflang="sr-Latn" aria-current="page"><img src="../flags/rs.png" alt="" width="24" height="18">Srpski</a></li>
+        </ul>
+      </details>
     </div>
   </nav>
   <div class="hero">
@@ -117,9 +120,8 @@
 </main>
 <footer><span>© 2026 Goran Pavlović, Minhen</span><a href="../impressum.html">Impressum</a><a href="../datenschutz.html">Datenschutz</a></footer>
 <script>
-// Close the Projects menu after a choice, a click elsewhere or Escape.
-{
-  const menu = document.querySelector(".menu");
+// Close an open menu after a choice, a click elsewhere or Escape.
+for (const menu of document.querySelectorAll(".menu")) {
   document.addEventListener("click", e => {
     if (!menu.contains(e.target) || e.target.closest(".menu a")) menu.open = false;
   });
