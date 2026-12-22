@@ -4,7 +4,7 @@ name: Publish website
 on:
   push:
     branches: [main]
-    paths: ["site/**", ".github/workflows/publish.yml"]
+    paths: ["site/**", "scripts/**", ".github/workflows/publish.yml"]
   workflow_dispatch:
 
 permissions:
@@ -27,6 +27,10 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
+      - name: Add the address to the legal pages
+        env:
+          IMPRESSUM_ADDRESS: ${{ secrets.IMPRESSUM_ADDRESS }}
+        run: python3 scripts/fill_address.py site
       - name: Stop if the legal pages still have blanks
         run: |
           if grep -rn --include='*.html' 'class="blank"' site; then
