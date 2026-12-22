@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CLOUD CONSULTANCIES</title>
+<meta name="description" content="CLOUD CONSULTANCIES is the engineering brand of Goran Pavlović, DevOps, platform and cloud engineer in Munich. From silicon to cloud, with AI.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <nav aria-label="Main">
+    <a class="brand" href="index.html"><img src="logo_white.svg" alt="" width="437" height="320">CLOUD CONSULTANCIES</a>
+    <a href="#engineering">Engineering</a>
+    <a href="#build">Current build</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <div class="hero">
+    <div>
+      <h1>From silicon to cloud, with AI</h1>
+      <p>CLOUD CONSULTANCIES is the engineering brand of Goran Pavlović, a DevOps, platform and cloud engineer in Munich. This is where I design systems, build them and show how they work.</p>
+      <div class="acts"><a class="btn main" href="#build">See the current build</a><a class="btn" href="#contact">Get in touch</a></div>
+    </div>
+    <svg viewBox="0 0 640 600" role="img" aria-label="A circuit board with a chip. Its traces rise through a build, test and deploy pipeline into a cloud.">
+      <g fill="#3389DA"><path d="M20 250a44 44 0 0 1 8-87 62 62 0 0 1 116-14 52 52 0 0 1 20 101z"/><path d="M520 196a34 34 0 0 1 6-67 48 48 0 0 1 90-10 40 40 0 0 1 14 77z"/></g>
+      <path d="M60 440H640L700 600H-10Z" fill="#155FA6"/><path d="M60 440H640L643 448H57Z" fill="#6DB2F2"/>
+      <g fill="none" stroke="#6DB2F2" stroke-width="3"><path d="M248 520H150L120 490H88M248 540H130L104 566H40M392 520H480L506 494H560M392 540H500L526 566H640"/></g>
+      <g fill="#155FA6" stroke="#fff" stroke-width="3"><circle cx="82" cy="490" r="6"/><circle cx="34" cy="566" r="6"/><circle cx="566" cy="494" r="6"/></g>
+      <g fill="none" stroke="#fff" stroke-width="4"><path d="M320 478V300M290 478V430L190 392V366M350 478V430L450 392V366M190 318V300L268 290M450 318V300L372 290"/></g>
+      <g fill="#fff"><path d="M248 494h-12v6h12zm0 18h-12v6h12zm0 18h-12v6h12zm0 18h-12v6h12zM392 494h12v6h-12zm0 18h12v6h-12zm0 18h12v6h-12zm0 18h12v6h-12z"/><rect x="248" y="478" width="144" height="88" rx="8"/></g>
+      <rect x="264" y="494" width="112" height="56" rx="4" fill="#E2E8F0"/>
+      <g fill="#fff"><rect x="132" y="318" width="116" height="48" rx="24"/><rect x="262" y="318" width="116" height="48" rx="24"/><rect x="392" y="318" width="116" height="48" rx="24"/></g>
+      <g font-size="19" font-weight="600" text-anchor="middle" fill="#155FA6"><text x="190" y="349">Build</text><text x="320" y="349">Test</text><text x="450" y="349">Deploy</text><text x="320" y="529">Silicon</text></g>
+      <path d="M187 268a96 96 0 0 1 12-190A128 128 0 0 1 434 121a78 78 0 0 1 20 147Z" fill="#1C78CF"/>
+      <image href="logo_white.svg" x="136" y="6" width="394" height="288"/>
+    </svg>
+  </div>
+</header>
+
+<main>
+<section id="engineering">
+  <h2>One engineer across the whole stack</h2>
+  <p class="lead">I started with firmware and moved up to cloud platforms. Knowing both ends helps when a problem sits somewhere in between.</p>
+  <ul class="layers">
+    <li><h3>Cloud and infrastructure</h3><p>Cloud architecture on Azure and AWS, with infrastructure written as code so it can be reviewed and rebuilt.</p><p>Azure, AWS, Terraform, ARM, Ansible</p></li>
+    <li><h3>Containers and Kubernetes</h3><p>Containerised workloads and clusters, including small nodes at the edge.</p><p>Kubernetes, Docker, Docker Swarm, Grafana</p></li>
+    <li><h3>CI/CD and developer platforms</h3><p>Build, integration and release pipelines for large teams and code spread over many repositories.</p><p>GitHub, Azure DevOps, Jenkins, Gerrit, Artifactory, Bazel, CMake</p></li>
+    <li><h3>Embedded Linux and firmware</h3><p>Linux images for target hardware, and bare-metal software for microcontrollers and multi-core SoCs.</p><p>Yocto/BitBake, C, C++, assembler, MISRA C, ISO 26262</p></li>
+    <li><h3>AI in the engineering loop</h3><p>AI assistants as part of daily work at every layer, with an engineer deciding what ships.</p><p>Claude Code, Cursor, GitHub Copilot</p></li>
+  </ul>
+</section>
+
+<section id="build" class="soft">
+  <h2>Current build: a Raspberry Pi as a Kubernetes node</h2>
+  <p class="lead">A demonstration of the full path, from a custom Linux image on a small board to a cluster controlled from AWS.</p>
+  <ul class="build">
+    <li><svg viewBox="0 0 110 72" aria-hidden="true"><rect x="2" y="6" width="100" height="62" rx="6" fill="#1C78CF"/><rect x="34" y="24" width="26" height="26" rx="2" fill="#fff"/><path d="M12 13h58" stroke="#fff" stroke-width="5" stroke-dasharray="4 3"/><path d="M86 14h22v14H86zM86 32h22v14H86zM86 50h22v12H86z" fill="#94A3B8"/></svg><h3>At home: Raspberry Pi 4</h3><p>A 64-bit Debian image, built with pi-gen in GitHub Actions and prepared for Kubernetes. Login works by SSH key only.</p></li>
+    <li><h3>In between: an encrypted tunnel</h3><p>The Pi opens the connection itself, so no port at home has to be opened to the internet.</p></li>
+    <li><svg viewBox="0 0 98 72" aria-hidden="true"><image href="logo_white.svg" width="98" height="72"/></svg><h3>In AWS: the k3s control plane</h3><p>A small Graviton server with the same Arm architecture as the Pi, so both sides run the same container images.</p></li>
+  </ul>
+  <ol class="steps">
+    <li class="done"><span>Done</span><b>Node image</b>Automated build of a generic image without cluster secrets.</li>
+    <li><span>Next</span><b>First boot</b>Boot on the real board and test access.</li>
+    <li><span>Next</span><b>AWS side and join</b>Terraform for the server, then a script that joins the Pi.</li>
+    <li><span>Later</span><b>Updates over the air</b>Remote system updates, and Yocto builds in the cloud.</li>
+  </ol>
+</section>
+
+<section id="experience">
+  <h2>More than 20 years of engineering</h2>
+  <p class="lead">Digital TV, automotive software and cloud platforms, as an engineer and as a team lead.</p>
+  <ul class="jobs">
+    <li><i style="--a:74.2%;--w:25.8%"></i><h3>CARIAD (Volkswagen)<small>Software Technologies Lead, since 2020</small></h3><p>Co-led the cloud infrastructure and platform team behind a large driver-assistance development platform. Designed Azure solutions, managed a team of about ten and drove the move to Azure and GitHub-based CI/CD.</p></li>
+    <li><i style="--a:53.6%;--w:20.6%"></i><h3>Mentor, a Siemens business<small>Software Integration Engineer, 2015 to 2020</small></h3><p>Designed and built CI/CD for driver-assistance and infotainment platforms based on Yocto Linux.</p></li>
+    <li><i style="--a:42.3%;--w:11.3%"></i><h3>Autoliv<small>Software Development and Integration Engineer, 2013 to 2015</small></h3><p>Built Jenkins pipelines for automated-driving features and optimised bare-metal radar software on a multi-core SoC.</p></li>
+    <li><i style="--a:16.2%;--w:26.1%"></i><h3>RT-RK<small>Software Development Engineer and Team Lead, 2006 to 2012</small></h3><p>Led a team developing Linux-based digital TV software and wrote firmware for TV modules and automotive sensors.</p></li>
+  </ul>
+  <div class="scale"><span>2002</span><span>2026</span></div>
+  <div class="facts">
+    <div><h3>Certified</h3><p>Kubernetes and Cloud Native Associate (KCNA), AWS Cloud Practitioner, Azure Fundamentals, Certified Associate in Project Management (CAPM®). AWS Solutions Architect Associate is in progress.</p></div>
+    <div><h3>Educated</h3><p>Master in Electrical and Computer Engineering, University of Novi Sad, 2004.</p></div>
+    <div><h3>Spoken</h3><p>German and English at professional level. Serbian/Croatian as a native speaker.</p></div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div><h2>Let’s talk engineering</h2><p>Write to me about a project, a role, or something you saw here and want to know more about.</p></div>
+  <div><a class="mail" href="mailto:info@consultancies.cloud">info@consultancies.cloud</a>
+  <ul><li><a href="https://github.com/CloudConsultancies">GitHub</a></li><li><a href="https://www.linkedin.com/in/gpavlovic/">Goran on LinkedIn</a></li><li><a href="https://www.linkedin.com/company/107625519/">Brand page on LinkedIn</a></li></ul></div>
+</section>
+</main>
+<footer><span>© 2026 Goran Pavlović, Munich</span><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></footer>
+</body>
+</html>
