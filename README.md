@@ -5,7 +5,7 @@ Cloud Consultancies Website crated with Cloude
 ## How it is organised
 
 - `site/` holds everything that is served at https://consultancies.cloud: plain HTML and CSS, no build step.
-- `site/index.html` is English, `site/de/` German and `site/sr/` Serbian (Latin script). Change the text in all three.
+- `site/index.html` is English, `site/de/` German, `site/sr/` Serbian (Cyrillic) and `site/hr/` Croatian. Change the text in all four.
 - `main` is the approved version. New work goes to `draft` first.
 - `.github/workflows/publish.yml` publishes `site/` to GitHub Pages when `main` changes. It stops while the legal pages still have blanks.
 
