@@ -96,9 +96,12 @@ svg text{font-family:Inter,system-ui,sans-serif}
 .contact{background:var(--blue);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 64px;align-items:end}
 .contact a{color:#fff}
 .contact p{margin-top:16px;font-size:18px}
-.mail{font:800 clamp(22px,3vw,34px)/1.2 Manrope,system-ui,sans-serif;overflow-wrap:anywhere}
-.contact ul{list-style:none;display:flex;flex-wrap:wrap;gap:4px 24px;margin:16px 0 0;padding:0}
-.contact li a,footer a{display:inline-block;padding-block:9px}
+.mail{display:block;width:fit-content;padding-block:4px;font:800 clamp(22px,3vw,34px)/1.2 Manrope,system-ui,sans-serif;overflow-wrap:anywhere}
+.apps{grid-column:1/-1;list-style:none;display:flex;flex-wrap:wrap;gap:12px;margin:0;padding:32px 0 0;border-top:1px solid #6DB2F2}
+.apps a{display:flex;align-items:center;gap:12px;min-height:50px;padding:0 20px 0 16px;border:1.5px solid #6DB2F2;border-radius:8px;font-weight:600;text-decoration:none}
+.apps a:hover{background:var(--deep);border-color:#fff}
+.apps img{width:24px;height:24px}
+footer a{display:inline-block;padding-block:9px}
 footer{background:var(--deep);color:#fff;display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center;padding-block:20px;font-size:15px}
 footer a{color:#fff}
 footer span{margin-right:auto}
@@ -119,6 +122,8 @@ main.legal p+p{margin-top:12px}
   .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:480px){
+  .apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .apps a{padding-inline:14px}
   nav{flex-wrap:wrap;column-gap:4px;position:relative}
   .links{gap:0 12px}
   nav a:not(.brand),.menu summary{font-size:clamp(13px,3.9vw,15px)}
