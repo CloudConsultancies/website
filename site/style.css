@@ -70,6 +70,11 @@ svg text{font-family:Inter,system-ui,sans-serif}
 .ai{background:var(--blue);color:#fff;border-radius:8px;margin-top:48px;padding:28px 32px;display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
 .ai p{flex:1 1 380px;font-size:18px}
 
+/* next project */
+.next{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:center;justify-content:space-between;padding-block:clamp(40px,5vw,64px);border-bottom:1px solid var(--line)}
+.next div{flex:1 1 320px}
+.soon{padding:10px 22px;border:2px dashed var(--link);border-radius:99px;color:var(--link);font-weight:600}
+
 /* experience */
 .jobs{list-style:none;margin:48px 0 0;padding:0}
 .jobs li{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:6px 40px;padding-block:24px}
