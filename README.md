@@ -1,2 +1,12 @@
 # website
 Cloud Consultancies Website crated with Cloude
+
+
+## How it is organised
+
+- `site/` holds everything that is served at https://consultancies.cloud: plain HTML and CSS, no build step.
+- `main` is the approved version. New work goes to `draft` first.
+
+To preview it locally, run `python3 -m http.server -d site` and open http://localhost:8000.
+
+Fonts: Manrope and Inter, both under the SIL Open Font License (see `site/fonts/`).
