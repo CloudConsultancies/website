@@ -6,6 +6,7 @@ Cloud Consultancies Website crated with Cloude
 
 - `site/` holds everything that is served at https://consultancies.cloud: plain HTML and CSS, no build step.
 - `main` is the approved version. New work goes to `draft` first.
+- `.github/workflows/publish.yml` publishes `site/` to GitHub Pages when `main` changes. It stops while the legal pages still have blanks.
 
 To preview it locally, run `python3 -m http.server -d site` and open http://localhost:8000.
 

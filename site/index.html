@@ -13,7 +13,7 @@
   <nav aria-label="Main">
     <a class="brand" href="index.html"><img src="logo_white.svg" alt="" width="437" height="320">CLOUD CONSULTANCIES</a>
     <a href="#engineering">Engineering</a>
-    <a href="#build">Current build</a>
+    <a href="#demoota">demoOTA</a>
     <a href="#experience">Experience</a>
     <a href="#contact">Contact</a>
   </nav>
@@ -21,7 +21,7 @@
     <div>
       <h1>From silicon to cloud, with AI</h1>
       <p>CLOUD CONSULTANCIES is the engineering brand of Goran Pavlović, a DevOps, platform and cloud engineer in Munich. This is where I design systems, build them and show how they work.</p>
-      <div class="acts"><a class="btn main" href="#build">See the current build</a><a class="btn" href="#contact">Get in touch</a></div>
+      <div class="acts"><a class="btn main" href="#demoota">See demoOTA</a><a class="btn" href="#contact">Get in touch</a></div>
     </div>
     <svg viewBox="0 0 640 600" role="img" aria-label="A circuit board with a chip. Its traces rise through a build, test and deploy pipeline into a cloud.">
       <g fill="#3389DA"><path d="M20 250a44 44 0 0 1 8-87 62 62 0 0 1 116-14 52 52 0 0 1 20 101z"/><path d="M520 196a34 34 0 0 1 6-67 48 48 0 0 1 90-10 40 40 0 0 1 14 77z"/></g>
@@ -52,20 +52,22 @@
   </ul>
 </section>
 
-<section id="build" class="soft">
-  <h2>Current build: a Raspberry Pi as a Kubernetes node</h2>
-  <p class="lead">A demonstration of the full path, from a custom Linux image on a small board to a cluster controlled from AWS.</p>
-  <ul class="build">
-    <li><svg viewBox="0 0 110 72" aria-hidden="true"><rect x="2" y="6" width="100" height="62" rx="6" fill="#1C78CF"/><rect x="34" y="24" width="26" height="26" rx="2" fill="#fff"/><path d="M12 13h58" stroke="#fff" stroke-width="5" stroke-dasharray="4 3"/><path d="M86 14h22v14H86zM86 32h22v14H86zM86 50h22v12H86z" fill="#94A3B8"/></svg><h3>At home: Raspberry Pi 4</h3><p>A 64-bit Debian image, built with pi-gen in GitHub Actions and prepared for Kubernetes. Login works by SSH key only.</p></li>
-    <li><h3>In between: an encrypted tunnel</h3><p>The Pi opens the connection itself, so no port at home has to be opened to the internet.</p></li>
-    <li><svg viewBox="0 0 98 72" aria-hidden="true"><image href="logo_white.svg" width="98" height="72"/></svg><h3>In AWS: the k3s control plane</h3><p>A small Graviton server with the same Arm architecture as the Pi, so both sides run the same container images.</p></li>
+<section id="demoota" class="soft">
+  <h2>demoOTA: updating devices in the field, safely</h2>
+  <p class="lead">Devices in the field can’t be visited, so updates have to arrive over the air and must never leave a device dead. demoOTA shows how to do that on two real Raspberry Pis, from the image build to the rollout.</p>
+  <ul class="runs">
+    <li><img src="demoota-green.png" alt="Status page of a Raspberry Pi running the green image" width="1240" height="404"><div><h3>Green: the starting point</h3><p>Every device is flashed once with the same image. At first boot it creates its own key and joins the fleet.</p></div></li>
+    <li><img src="demoota-blue.png" alt="Status page of a Raspberry Pi running the blue image after an update" width="1240" height="404"><div><h3>Blue: a regular update</h3><p>A signed image goes into the second system slot, and the device restarts into it. It only counts as updated once a health check has passed.</p></div></li>
+    <li><img src="demoota-red.png" alt="Status page of a Raspberry Pi running a deliberately broken red image" width="1240" height="404"><div><h3>Red: an update that fails</h3><p>This image is broken on purpose. The device notices and returns to the version it ran before, without any help from the cloud. The rollout stops before it reaches the other devices.</p></div></li>
   </ul>
-  <ol class="steps">
-    <li class="done"><span>Done</span><b>Node image</b>Automated build of a generic image without cluster secrets.</li>
-    <li><span>Next</span><b>First boot</b>Boot on the real board and test access.</li>
-    <li><span>Next</span><b>AWS side and join</b>Terraform for the server, then a script that joins the Pi.</li>
-    <li><span>Later</span><b>Updates over the air</b>Remote system updates, and Yocto builds in the cloud.</li>
-  </ol>
+  <ul class="steps">
+    <li><b>Image</b>Embedded Linux built with Yocto on a temporary AWS server, updated with RAUC.</li>
+    <li><b>Fleet</b>AWS IoT Core and a device agent in Go. One test device goes first, then the rest.</li>
+    <li><b>Security</b>Signed updates, a certificate for each device, and no long-lived cloud keys in the pipeline.</li>
+    <li><b>Evidence</b>A parts list (SBOM) and vulnerability report for every release, checked again every week.</li>
+  </ul>
+  <div class="ai"><p>Designed and built with Claude Code as the AI engineer. I made the decisions and merged every change. Release 1.0 took about three weeks and about €10 in AWS costs.</p>
+  <a class="btn main" href="https://github.com/CloudConsultancies/demoOTA">View demoOTA on GitHub</a></div>
 </section>
 
 <section id="experience">
