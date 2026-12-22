@@ -95,12 +95,15 @@ svg text{font-family:Inter,system-ui,sans-serif}
 /* contact and footer */
 .contact{background:var(--blue);color:#fff;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 64px;align-items:end}
 .contact a{color:#fff}
+.ic::before{content:"";display:inline-block;width:1.1em;height:1.1em;margin-right:.45em;vertical-align:-.18em;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat}
+.ic-mail{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' %3E%3Ccircle cx='12' cy='12' r='4' /%3E%3Cpath d='M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8' /%3E%3C/svg%3E")}
+.ic-phone{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' %3E%3Crect x='6' y='2' width='12' height='20' rx='2' ry='2' /%3E%3Cpath d='M12 18h.01' /%3E%3C/svg%3E")}
 .contact p{margin-top:16px;font-size:18px}
 .mail{display:block;width:fit-content;padding-block:4px;font:800 clamp(22px,3vw,34px)/1.2 Manrope,system-ui,sans-serif;overflow-wrap:anywhere}
 .apps{grid-column:1/-1;list-style:none;display:flex;flex-wrap:wrap;gap:12px;margin:0;padding:32px 0 0;border-top:1px solid #6DB2F2}
 .apps a{display:flex;align-items:center;gap:12px;min-height:50px;padding:0 20px 0 16px;border:1.5px solid #6DB2F2;border-radius:8px;font-weight:600;text-decoration:none}
 .apps a:hover{background:var(--deep);border-color:#fff}
-.apps img{width:24px;height:24px}
+.apps img{flex:none;width:24px;height:24px}
 footer a{display:inline-block;padding-block:9px}
 footer{background:var(--deep);color:#fff;display:flex;flex-wrap:wrap;gap:4px 28px;align-items:center;padding-block:20px;font-size:15px}
 footer a{color:#fff}
@@ -136,3 +139,7 @@ main.legal p+p{margin-top:12px}
   .steps{grid-template-columns:minmax(0,1fr)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:400px){
+  .mail{font-size:clamp(19px,6vw,22px)}
+  .apps a{padding-inline:10px;gap:8px}
+}

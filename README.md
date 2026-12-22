@@ -11,4 +11,4 @@ Cloud Consultancies Website crated with Cloude
 
 To preview it locally, run `python3 -m http.server -d site` and open http://localhost:8000.
 
-Fonts: Manrope and Inter, both under the SIL Open Font License (see `site/fonts/`). Flags: flag-icons, MIT License (see `site/flags/`). Contact icons: Simple Icons, CC0; the logos are trademarks of their owners.
+Fonts: Manrope and Inter, both under the SIL Open Font License (see `site/fonts/`). Flags: flag-icons, MIT License (see `site/flags/`). E-mail and phone icons: Lucide, ISC License (see `site/icons/`). Messenger icons: Simple Icons, CC0; the logos are trademarks of their owners.
