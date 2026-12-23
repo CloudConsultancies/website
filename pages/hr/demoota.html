@@ -1,0 +1,20 @@
+<section>
+  <h1>demoOTA: sigurno ažuriranje uređaja na terenu</h1>
+  <p class="lead">Do uređaja na terenu ne može se svaki put otići. Zato ažuriranja moraju stići na daljinu i nikada ne smiju onesposobiti uređaj. demoOTA pokazuje kako se to radi na dva stvarna Raspberry Pi uređaja, od izrade slike sustava do isporuke.</p>
+  <ul class="runs">
+    <li><img src="{root}demoota-green.png" alt="Statusna stranica Raspberry Pi uređaja sa zelenom slikom sustava" width="1240" height="404"><div><h2>Zeleno: početno stanje</h2><p>Na svaki se uređaj jednom upisuje ista slika sustava. Pri prvom pokretanju uređaj stvara vlastiti ključ i pridružuje se floti.</p></div></li>
+    <li><img src="{root}demoota-blue.png" alt="Statusna stranica Raspberry Pi uređaja s plavom slikom sustava nakon ažuriranja" width="1240" height="404"><div><h2>Plavo: redovito ažuriranje</h2><p>Potpisana slika sustava upisuje se u drugu sistemsku particiju i uređaj se pokreće iz nje. Ažuriranje se smatra uspješnim tek kada prođe provjera ispravnosti.</p></div></li>
+    <li><img src="{root}demoota-red.png" alt="Statusna stranica Raspberry Pi uređaja s namjerno neispravnom crvenom slikom sustava" width="1240" height="404"><div><h2>Crveno: neuspjelo ažuriranje</h2><p>Ova je slika sustava namjerno neispravna. Uređaj to primjećuje i vraća se na prethodnu verziju, bez pomoći clouda. Isporuka se zaustavlja prije nego što stigne do ostalih uređaja.</p></div></li>
+  </ul>
+  <ul class="steps">
+    <li><b>Slika sustava</b>Embedded Linux, izgrađen alatom Yocto na privremenom AWS poslužitelju, ažurira se alatom RAUC.</li>
+    <li><b>Flota</b>AWS IoT Core i agent na uređaju, napisan u jeziku Go. Prvo ide jedan probni uređaj, zatim ostali.</li>
+    <li><b>Sigurnost</b>Potpisana ažuriranja, certifikat za svaki uređaj i nijedan dugotrajni cloud ključ u pipelineu.</li>
+    <li><b>Dokazi</b>Popis komponenti (SBOM) i izvještaj o ranjivostima za svako izdanje, uz ponovnu provjeru svakog tjedna.</li>
+  </ul>
+  <div class="talk"><a href="{root}demoOTA-presentation.pdf" tabindex="-1" aria-hidden="true" target="_blank" rel="noopener"><img src="{root}demoota-presentation.png" alt="" width="960" height="540"></a>
+  <div><h2>Prezentacija</h2><p>29 slajdova o arhitekturi, scenarijima ažuriranja i vraćanja na prethodnu verziju, sigurnosti, troškovima i radu s AI-jem. Na engleskom jeziku.</p>
+  <p class="get"><a class="btn fill" href="{root}demoOTA-presentation.pdf" download>Preuzmi PDF</a><a href="{root}demoOTA-presentation.pdf" target="_blank" rel="noopener">Otvori u pregledniku</a><small>PDF, 0,3 MB</small></p></div></div>
+  <div class="ai"><p>Projektirano i izgrađeno uz Claude Code kao AI inženjera. Odluke sam donosio ja i sam sam prihvatio svaku izmjenu. Izdanje 1.0 trajalo je oko tri tjedna i stajalo oko 10 € za AWS.</p>
+  <a class="btn main" href="https://github.com/CloudConsultancies/demoOTA" target="_blank" rel="noopener">demoOTA na GitHubu</a></div>
+</section>

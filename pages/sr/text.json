@@ -1,0 +1,17 @@
+{
+  "lang": "sr",
+  "name": "Српски",
+  "flag": "rs.png",
+  "folder": "sr/",
+  "description": "CLOUD CONSULTANCIES је инжењерски бренд Горана Павловића, DevOps, платформског и клауд инжењера из Минхена у Немачкој. Од силицијума до клауда, уз AI.",
+  "nav": "Главни мени",
+  "engineering": "Области",
+  "projects": "Пројекти",
+  "demoota_note": "Безбедно ажурирање уређаја на даљину",
+  "kubernetes": "Kubernetes кластер",
+  "soon": "Ускоро",
+  "experience": "Искуство",
+  "contact": "Контакт",
+  "language": "Језик",
+  "copyright": "© 2026 Горан Павловић, Минхен"
+}

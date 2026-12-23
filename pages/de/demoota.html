@@ -1,0 +1,20 @@
+<section>
+  <h1>demoOTA: Geräte im Feld sicher aktualisieren</h1>
+  <p class="lead">Zu Geräten im Feld kann man nicht einfach hinfahren. Updates müssen deshalb aus der Ferne kommen und dürfen nie ein Gerät lahmlegen. demoOTA zeigt an zwei echten Raspberry Pis, wie das geht, vom Bau des Images bis zum Rollout.</p>
+  <ul class="runs">
+    <li><img src="{root}demoota-green.png" alt="Statusseite eines Raspberry Pi mit dem grünen Image" width="1240" height="404"><div><h2>Grün: der Ausgangspunkt</h2><p>Jedes Gerät wird einmal mit demselben Image bespielt. Beim ersten Start erzeugt es seinen eigenen Schlüssel und meldet sich bei der Flotte an.</p></div></li>
+    <li><img src="{root}demoota-blue.png" alt="Statusseite eines Raspberry Pi mit dem blauen Image nach einem Update" width="1240" height="404"><div><h2>Blau: ein normales Update</h2><p>Ein signiertes Image kommt in den zweiten Systembereich, und das Gerät startet damit neu. Das Update gilt erst als erfolgreich, wenn eine Funktionsprüfung bestanden ist.</p></div></li>
+    <li><img src="{root}demoota-red.png" alt="Statusseite eines Raspberry Pi mit einem absichtlich fehlerhaften roten Image" width="1240" height="404"><div><h2>Rot: ein Update, das fehlschlägt</h2><p>Dieses Image ist absichtlich fehlerhaft. Das Gerät bemerkt das und kehrt ohne Hilfe aus der Cloud zur vorherigen Version zurück. Der Rollout stoppt, bevor er die anderen Geräte erreicht.</p></div></li>
+  </ul>
+  <ul class="steps">
+    <li><b>Image</b>Embedded Linux, mit Yocto auf einem temporären AWS-Server gebaut und mit RAUC aktualisiert.</li>
+    <li><b>Flotte</b>AWS IoT Core und ein Geräte-Agent in Go. Zuerst kommt ein Testgerät, dann der Rest.</li>
+    <li><b>Sicherheit</b>Signierte Updates, ein Zertifikat pro Gerät und keine langlebigen Cloud-Schlüssel in der Pipeline.</li>
+    <li><b>Nachweise</b>Eine Stückliste (SBOM) und ein Schwachstellenbericht für jedes Release, jede Woche neu geprüft.</li>
+  </ul>
+  <div class="talk"><a href="{root}demoOTA-presentation.pdf" tabindex="-1" aria-hidden="true" target="_blank" rel="noopener"><img src="{root}demoota-presentation.png" alt="" width="960" height="540"></a>
+  <div><h2>Die Präsentation</h2><p>29 Folien zu Architektur, Update- und Rollback-Szenarien, Sicherheit, Kosten und der Arbeit mit KI. Auf Englisch.</p>
+  <p class="get"><a class="btn fill" href="{root}demoOTA-presentation.pdf" download>PDF herunterladen</a><a href="{root}demoOTA-presentation.pdf" target="_blank" rel="noopener">Im Browser öffnen</a><small>PDF, 0,3 MB</small></p></div></div>
+  <div class="ai"><p>Entworfen und gebaut mit Claude Code als KI-Entwickler. Die Entscheidungen habe ich getroffen und jede Änderung selbst übernommen. Release 1.0 brauchte rund drei Wochen und etwa 10 € AWS-Kosten.</p>
+  <a class="btn main" href="https://github.com/CloudConsultancies/demoOTA" target="_blank" rel="noopener">demoOTA auf GitHub ansehen</a></div>
+</section>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="$lang">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>$title</title>
+<meta name="description" content="$description">
+$alternates
+<link rel="icon" href="{root}logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{root}style.css">
+</head>
+<body>
+<header class="top">
+  <nav aria-label="$nav">
+    <a class="brand" href="index.html"><img src="{root}logo_white.svg" alt="" width="437" height="320">CLOUD CONSULTANCIES</a>
+    <div class="links">
+      <a href="engineering.html">$engineering</a>
+      <details class="menu">
+        <summary$in_projects>$projects</summary>
+        <ul>
+          <li><a href="demoota.html">demoOTA<small>$demoota_note</small></a></li>
+          <li><a href="kubernetes.html">$kubernetes<small>$soon</small></a></li>
+        </ul>
+      </details>
+      <a href="experience.html">$experience</a>
+      <a href="contact.html">$contact</a>
+      <details class="menu lang">
+        <summary>$language</summary>
+        <ul>
+$languages
+        </ul>
+      </details>
+    </div>
+  </nav>
+$hero</header>
+
+<main>
+$content</main>
+<footer><span>$copyright</span><a href="https://www.linkedin.com/in/gpavlovic/" target="_blank" rel="noopener">LinkedIn</a><a href="{root}impressum.html">Impressum</a><a href="{root}datenschutz.html">Datenschutz</a></footer>
+<script>
+// Close an open menu after a click elsewhere or Escape.
+for (const menu of document.querySelectorAll(".menu")) {
+  document.addEventListener("click", e => {
+    if (!menu.contains(e.target)) menu.open = false;
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && menu.open) {
+      menu.open = false;
+      menu.querySelector("summary").focus();
+    }
+  });
+}
+</script>
+</body>
+</html>

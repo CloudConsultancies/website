@@ -4,12 +4,14 @@ Cloud Consultancies Website crated with Cloude
 
 ## How it is organised
 
-- `site/` holds everything that is served at https://consultancies.cloud: plain HTML and CSS, no build step.
-- `site/index.html` is American English, `site/en-gb/` British English, `site/de/` German, `site/sr/` Serbian (Cyrillic) and `site/hr/` Croatian. Change the text in all five.
+- `pages/<language>/` holds the content: one file per page (home, engineering, each project, experience, contact) and `text.json` for the menu and footer. The languages are American English (`en-us`, the default), British English (`en-gb`), German (`de`), Serbian in Cyrillic (`sr`) and Croatian (`hr`). Change the text in all five.
+- `pages/layout.html` is the frame around every page: header, menu and footer.
+- `site/` holds the styles, images, fonts, the PDF and the German legal pages, which are copied as they are.
+- `scripts/build.py` puts it all together. To add a project page, add its file in every language, its name to `PAGES` and `PROJECTS` there, and its entry to the menu in `pages/layout.html`.
 - `main` is the approved version. New work goes to `draft` first.
-- `.github/workflows/publish.yml` publishes `site/` to GitHub Pages when `main` changes. It adds the postal address from the repository secret `IMPRESSUM_ADDRESS` to the legal pages, so the address is not in this repository, and stops if a blank is left.
+- `.github/workflows/publish.yml` builds the website and publishes it to GitHub Pages when `main` changes. It adds the postal address from the repository secret `IMPRESSUM_ADDRESS` to the legal pages, so the address is not in this repository, and stops if a blank is left.
 
-To preview it locally, run `python3 -m http.server -d site` and open http://localhost:8000.
+To preview it locally, run `python3 scripts/build.py _site && python3 -m http.server -d _site` and open http://localhost:8000.
 
 Fonts: Manrope and Inter, both under the SIL Open Font License (see `site/fonts/`). Flags: flag-icons, MIT License (see `site/flags/`). E-mail and phone icons: Lucide, ISC License (see `site/icons/`). Messenger icons: Simple Icons, CC0; the logos are trademarks of their owners.
 

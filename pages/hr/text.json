@@ -1,0 +1,17 @@
+{
+  "lang": "hr",
+  "name": "Hrvatski",
+  "flag": "hr.png",
+  "folder": "hr/",
+  "description": "CLOUD CONSULTANCIES je inženjerski brend Gorana Pavlovića, DevOps, platformskog i cloud inženjera iz Münchena u Njemačkoj. Od silicija do clouda, uz AI.",
+  "nav": "Glavni izbornik",
+  "engineering": "Područja",
+  "projects": "Projekti",
+  "demoota_note": "Sigurno ažuriranje uređaja na daljinu",
+  "kubernetes": "Kubernetes klaster",
+  "soon": "Uskoro",
+  "experience": "Iskustvo",
+  "contact": "Kontakt",
+  "language": "Jezik",
+  "copyright": "© 2026 Goran Pavlović, München"
+}

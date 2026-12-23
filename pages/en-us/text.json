@@ -1,0 +1,17 @@
+{
+  "lang": "en-US",
+  "name": "English (US)",
+  "flag": "us.svg",
+  "folder": "",
+  "description": "CLOUD CONSULTANCIES is the engineering brand of Goran Pavlović, DevOps, platform and cloud engineer based in Munich, Germany. From silicon to cloud, with AI.",
+  "nav": "Main",
+  "engineering": "Engineering",
+  "projects": "Projects",
+  "demoota_note": "Safe over-the-air updates for devices",
+  "kubernetes": "Kubernetes cluster",
+  "soon": "Coming soon",
+  "experience": "Experience",
+  "contact": "Contact",
+  "language": "Language",
+  "copyright": "© 2026 Goran Pavlović, Munich"
+}

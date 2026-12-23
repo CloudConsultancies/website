@@ -1,0 +1,20 @@
+<section>
+  <h1>demoOTA: updating devices in the field, safely</h1>
+  <p class="lead">Devices in the field can’t be visited, so updates have to arrive over the air and must never leave a device dead. demoOTA shows how to do that on two real Raspberry Pis, from the image build to the rollout.</p>
+  <ul class="runs">
+    <li><img src="{root}demoota-green.png" alt="Status page of a Raspberry Pi running the green image" width="1240" height="404"><div><h2>Green: the starting point</h2><p>Every device is flashed once with the same image. At first boot it creates its own key and joins the fleet.</p></div></li>
+    <li><img src="{root}demoota-blue.png" alt="Status page of a Raspberry Pi running the blue image after an update" width="1240" height="404"><div><h2>Blue: a regular update</h2><p>A signed image goes into the second system slot, and the device restarts into it. It only counts as updated once a health check has passed.</p></div></li>
+    <li><img src="{root}demoota-red.png" alt="Status page of a Raspberry Pi running a deliberately broken red image" width="1240" height="404"><div><h2>Red: an update that fails</h2><p>This image is broken on purpose. The device notices and returns to the version it ran before, without any help from the cloud. The rollout stops before it reaches the other devices.</p></div></li>
+  </ul>
+  <ul class="steps">
+    <li><b>Image</b>Embedded Linux built with Yocto on a temporary AWS server, updated with RAUC.</li>
+    <li><b>Fleet</b>AWS IoT Core and a device agent in Go. One test device goes first, then the rest.</li>
+    <li><b>Security</b>Signed updates, a certificate for each device, and no long-lived cloud keys in the pipeline.</li>
+    <li><b>Evidence</b>A parts list (SBOM) and vulnerability report for every release, checked again every week.</li>
+  </ul>
+  <div class="talk"><a href="{root}demoOTA-presentation.pdf" tabindex="-1" aria-hidden="true" target="_blank" rel="noopener"><img src="{root}demoota-presentation.png" alt="" width="960" height="540"></a>
+  <div><h2>The presentation</h2><p>29 slides on the architecture, the update and rollback scenarios, security, costs and working with AI.</p>
+  <p class="get"><a class="btn fill" href="{root}demoOTA-presentation.pdf" download>Download PDF</a><a href="{root}demoOTA-presentation.pdf" target="_blank" rel="noopener">Open in the browser</a><small>PDF, 0.3 MB</small></p></div></div>
+  <div class="ai"><p>Designed and built with Claude Code as the AI engineer. I made the decisions and merged every change. Release 1.0 took about three weeks and about €10 in AWS costs.</p>
+  <a class="btn main" href="https://github.com/CloudConsultancies/demoOTA" target="_blank" rel="noopener">View demoOTA on GitHub</a></div>
+</section>

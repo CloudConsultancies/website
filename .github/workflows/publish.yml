@@ -1,10 +1,10 @@
 name: Publish website
 
-# Publishes site/ to GitHub Pages when an approved change reaches main.
+# Builds the website and publishes it to GitHub Pages when an approved change reaches main.
 on:
   push:
     branches: [main]
-    paths: ["site/**", "scripts/**", ".github/workflows/publish.yml"]
+    paths: ["site/**", "pages/**", "scripts/**", ".github/workflows/publish.yml"]
   workflow_dispatch:
 
 permissions:
@@ -27,19 +27,21 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
+      - name: Build the pages
+        run: python3 scripts/build.py _site
       - name: Add the address to the legal pages
         env:
           IMPRESSUM_ADDRESS: ${{ secrets.IMPRESSUM_ADDRESS }}
-        run: python3 scripts/fill_address.py site
+        run: python3 scripts/fill_address.py _site
       - name: Stop if the legal pages still have blanks
         run: |
-          if grep -rn --include='*.html' 'class="blank"' site; then
+          if grep -rn --include='*.html' 'class="blank"' _site; then
             echo "::error::Fill in the marked blanks before publishing."
             exit 1
           fi
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: site
+          path: _site
       - id: deploy
         uses: actions/deploy-pages@v5
