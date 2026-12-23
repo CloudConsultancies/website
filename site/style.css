@@ -74,6 +74,12 @@ svg text{font-family:Inter,system-ui,sans-serif}
 .steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin:48px 0 0;padding:32px 0 0;list-style:none;border-top:1px solid var(--line)}
 .steps li{font-size:16px;color:var(--muted)}
 .steps b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
+.talk{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px 40px;align-items:center;margin-top:56px}
+.talk img{display:block;width:100%;height:auto;border-radius:8px}
+.talk p{margin-top:10px}
+.talk .get{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:20px}
+.btn.fill{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.fill:hover{background:var(--deep);border-color:var(--deep)}
 .ai{background:var(--blue);color:#fff;border-radius:8px;margin-top:48px;padding:28px 32px;display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
 .ai p{flex:1 1 380px;font-size:18px}
 
@@ -121,7 +127,7 @@ main.legal p+p{margin-top:12px}
   .hero,.contact,.jobs li{grid-template-columns:minmax(0,1fr)}
   .hero>div{padding-block:24px 8px}
   .hero svg{max-width:560px;margin-inline:auto}
-  .layers li,.runs li,.facts{grid-template-columns:minmax(0,1fr)}
+  .layers li,.runs li,.talk,.facts{grid-template-columns:minmax(0,1fr)}
   .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media(max-width:480px){
